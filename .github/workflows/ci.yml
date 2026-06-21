@@ -1,0 +1,75 @@
+name: CI - Testes Automatizados
+
+# Eventos que disparam a pipeline
+on:
+  # 1) Execução automática a cada push
+  push:
+    branches: ["**"]
+
+  # 2) Execução manual pela aba "Actions" do GitHub
+  workflow_dispatch:
+
+  # 3) Execução agendada (todo dia às 12:00 UTC -> 09:00 no horário de Brasília)
+  schedule:
+    - cron: "0 12 * * *"
+
+# Permissões necessárias para publicar o relatório no GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  testes:
+    name: Executar testes e gerar relatório
+    runs-on: ubuntu-latest
+
+    steps:
+      # Baixa o código do repositório para a máquina do runner
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      # Instala o Node.js e habilita cache das dependências
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      # Instala as dependências de forma limpa e reprodutível
+      - name: Instalar dependências
+        run: npm ci
+
+      # Executa os testes gerando o relatório com o reporter Mochawesome
+      - name: Executar testes (com relatório)
+        run: npm run test:report
+
+      # 4) Armazena o relatório como artefato da pipeline (download na execução)
+      - name: Publicar relatório como artefato
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-mochawesome
+          path: mochawesome-report/
+          retention-days: 30
+
+      # Prepara o relatório para publicação no GitHub Pages
+      - name: Preparar artefato do Pages
+        if: always()
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: mochawesome-report/
+
+  # 5) Publica o relatório como site no GitHub Pages
+  publicar:
+    name: Publicar relatório no GitHub Pages
+    needs: testes
+    if: always()
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Deploy no GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4

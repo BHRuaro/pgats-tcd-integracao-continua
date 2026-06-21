@@ -1,0 +1,13 @@
+# Dependências
+node_modules/
+
+# Relatório gerado pelos testes (criado pela pipeline)
+mochawesome-report/
+
+# Logs
+npm-debug.log*
+*.log
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
