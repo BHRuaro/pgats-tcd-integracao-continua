@@ -137,8 +137,7 @@ de execução.
 npm run test:report
 ```
 
-<!-- 📸 PRINT: cole aqui a imagem do relatório Mochawesome aberto no navegador -->
-<!-- ![Relatório Mochawesome](docs/relatorio-mochawesome.png) -->
+![Relatório Mochawesome](docs/report-mochawesome.png)
 
 ---
 
@@ -161,7 +160,7 @@ A pipeline é definida em `.github/workflows/ci.yml`. Ela é disparada por **tr�
 5. **Armazenamento** do relatório como artefato da execução (download).
 6. **Publicação** do relatório no GitHub Pages (URL navegável).
 
-<!-- 📸 PRINT: cole aqui a imagem da pipeline executada com sucesso (aba Actions) -->
+![Pipeline GitHub Actions](docs/pipeline-gha.png)
 
 ---
 
@@ -172,8 +171,6 @@ A pipeline é definida em `.github/workflows/ci.yml`. Ela é disparada por **tr�
 3. Clique no botão **"Run workflow"**.
 4. Escolha a branch e confirme.
 5. Acompanhe a execução em tempo real pelos logs.
-
-<!-- 📸 PRINT: cole aqui a imagem do botão "Run workflow" -->
 
 ---
 
@@ -188,7 +185,7 @@ Na aba **Actions** é possível:
 
 > ℹ️ Para a publicação no GitHub Pages funcionar, habilite em **Settings → Pages → Source: GitHub Actions**.
 
-<!-- 📸 PRINT: cole aqui a imagem do artefato disponível para download -->
+![Artefatos](docs/artifacts.png)
 
 ---
 
